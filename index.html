@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Hub Pro</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="graduation-cap" class="icon-brand"></i>
+                <h2>EduHub<span>AI</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#activity" class="nav-item"><i data-lucide="activity"></i> Activity Tracker</a>
+                <a href="#skills" class="nav-item"><i data-lucide="award"></i> Skill Development</a>
+                <a href="#knowledge" class="nav-item"><i data-lucide="book-open"></i> Knowledge Base</a>
+                <a href="#goals" class="nav-item"><i data-lucide="target"></i> Goals</a>
+                <a href="#analytics" class="nav-item"><i data-lucide="pie-chart"></i> Analytics</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="ai-recommendation-card sidebar-card">
+                    <i data-lucide="sparkles" class="ai-icon"></i>
+                    <h4>AI Engine Active</h4>
+                    <p>Generating personalized learning paths...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search modules, skills, activities...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn">
+                        <i data-lucide="bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-profile-dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Jeevith+Kumar&background=6366f1&color=fff" alt="User">
+                        <div class="user-info-mini">
+                            <span class="name">Jeevithkumar</span>
+                            <span class="id">ID: 2024-AI-091</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+
+                <!-- Profile Summary Card -->
+                <section class="card profile-card glow-border">
+                    <div class="profile-header">
+                        <img src="https://ui-avatars.com/api/?name=Jeevith+Kumar&background=6366f1&color=fff&size=128"
+                            alt="Profile" class="large-avatar">
+                        <div>
+                            <h2>Jeevithkumar</h2>
+                            <p class="course">B.Tech - Artificial Intelligence and Data Science</p>
+                        </div>
+                    </div>
+                    <div class="tags-container">
+                        <span class="tag">Python</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">UI/UX</span>
+                        <span class="tag">Public Speaking</span>
+                    </div>
+                </section>
+
+                <!-- Daily Activity Quick Add -->
+                <section class="card activity-logger">
+                    <div class="card-header">
+                        <h3><i data-lucide="zap"></i> Daily Tracker</h3>
+                    </div>
+                    <form id="activityForm">
+                        <div class="input-group">
+                            <select id="actCategory" required>
+                                <option value="" disabled selected>Category</option>
+                                <option value="Study">Academic Study</option>
+                                <option value="Coding">Coding Practice</option>
+                                <option value="Health">Exercise</option>
+                                <option value="Reading">Reading</option>
+                            </select>
+                            <input type="number" id="actHours" placeholder="Hours" required min="0.5" step="0.5">
+                        </div>
+                        <input type="text" id="actDesc" placeholder="What did you do?" required>
+                        <button type="submit" class="btn btn-primary w-100">Log Activity</button>
+                    </form>
+                    <div class="recent-logs" id="recentLogs">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- AI Recommendations -->
+                <section class="card ai-recommendations glow-border-purple">
+                    <div class="card-header">
+                        <h3><i data-lucide="bot"></i> AI Suggestions</h3>
+                    </div>
+                    <ul class="suggestions-list">
+                        <li>
+                            <div class="sugg-icon blue"><i data-lucide="code"></i></div>
+                            <div class="sugg-text">
+                                <strong>Practice Algorithm</strong>
+                                <span>Based on your Python skills, try "Dynamic Programming" today.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="sugg-icon green"><i data-lucide="activity"></i></div>
+                            <div class="sugg-text">
+                                <strong>Health Alert</strong>
+                                <span>You have studied for 4 hours. Time for a 15-min exercise!</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="sugg-icon orange"><i data-lucide="target"></i></div>
+                            <div class="sugg-text">
+                                <strong>Goal at Risk</strong>
+                                <span>"Finish React Tutorial" is due tomorrow (70% complete).</span>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Skill Development Progress -->
+                <section class="card skills-progress">
+                    <div class="card-header">
+                        <h3><i data-lucide="trending-up"></i> Skill Tree</h3>
+                    </div>
+                    <div class="skill-bars">
+                        <div class="skill">
+                            <div class="skill-info"><span>Python</span><span>Intermediate</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-info"><span>Communication</span><span>Advanced</span></div>
+                            <div class="progress-bar">
+                                <div class="fill green" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-info"><span>Aptitude</span><span>Beginner</span></div>
+                            <div class="progress-bar">
+                                <div class="fill orange" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Active Goals -->
+                <section class="card active-goals">
+                    <div class="card-header">
+                        <h3><i data-lucide="flag"></i> Current Goals</h3>
+                        <button class="icon-btn small"><i data-lucide="plus"></i></button>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-ring" style="--val: 80; --color: var(--primary);"><span>80%</span></div>
+                        <div class="goal-text">
+                            <h4>Build Portfolio Project</h4>
+                            <p>Weekly Target</p>
+                        </div>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-ring" style="--val: 45; --color: var(--warning);"><span>45%</span></div>
+                        <div class="goal-text">
+                            <h4>Read 2 Books</h4>
+                            <p>Monthly Target</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
